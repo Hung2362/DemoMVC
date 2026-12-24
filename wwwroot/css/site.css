@@ -1,10 +1,14 @@
 :root {
-  --app-navy: #102b55;
-  --app-blue: #1d4f91;
+  --app-ink-dark: #4a2632;
+  --app-primary-ink: #85364e;
+  --app-primary: #f3c5d1;
+  --app-primary-hover: #e9aabd;
+  --app-primary-border: #c75f7d;
+  --app-primary-soft: #fff0f4;
   --app-ink: #1d2939;
   --app-muted: #667085;
   --app-surface: #ffffff;
-  --app-background: #f4f7fb;
+  --app-background: #fcf7f9;
 }
 
 html {
@@ -22,11 +26,11 @@ body {
 }
 
 .app-navbar {
-  background: linear-gradient(112deg, var(--app-navy), var(--app-blue));
+  background: linear-gradient(112deg, #fce8ed, #f5cbd6);
 }
 
 .app-navbar .navbar-brand {
-  color: #fff;
+  color: var(--app-ink-dark);
   font-weight: 700;
   letter-spacing: .02em;
 }
@@ -36,15 +40,15 @@ body {
   width: 2rem;
   height: 2rem;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, .3);
+  border: 1px solid rgba(74, 38, 50, .2);
   border-radius: .65rem;
-  background: rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .55);
   font-size: 1rem;
 }
 
 .app-navbar .nav-link {
   border-radius: .55rem;
-  color: rgba(255, 255, 255, .84);
+  color: #53313d;
   font-size: .9rem;
   font-weight: 500;
   transition: background-color .18s ease, color .18s ease;
@@ -52,12 +56,12 @@ body {
 
 .app-navbar .nav-link:hover,
 .app-navbar .nav-link:focus {
-  background: rgba(255, 255, 255, .12);
-  color: #fff;
+  background: rgba(133, 54, 78, .1);
+  color: #351c26;
 }
 
 .app-navbar .navbar-toggler {
-  border-color: rgba(255, 255, 255, .35);
+  border-color: rgba(74, 38, 50, .3);
 }
 
 .dashboard-hero {
@@ -65,13 +69,13 @@ body {
   position: relative;
   padding: clamp(1.5rem, 4vw, 3rem);
   border-radius: 1.25rem;
-  background: linear-gradient(120deg, #12315f, #2361a6);
-  box-shadow: 0 1rem 2.5rem rgba(16, 43, 85, .14);
-  color: #fff;
+  background: linear-gradient(120deg, #fce8ed, #f2c2cf);
+  box-shadow: 0 1rem 2.5rem rgba(92, 40, 56, .12);
+  color: var(--app-ink-dark);
 }
 
 .dashboard-eyebrow {
-  color: #b7d5ff;
+  color: #85364e;
   font-size: .78rem;
   font-weight: 700;
   letter-spacing: .12em;
@@ -79,7 +83,7 @@ body {
 
 .dashboard-hero-copy {
   max-width: 42rem;
-  color: rgba(255, 255, 255, .78);
+  color: #53313d;
 }
 
 .dashboard-hero-icon {
@@ -87,10 +91,10 @@ body {
   width: 10rem;
   height: 10rem;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, .2);
+  border: 1px solid rgba(74, 38, 50, .18);
   border-radius: 2.5rem;
-  background: rgba(255, 255, 255, .1);
-  color: rgba(255, 255, 255, .9);
+  background: rgba(255, 255, 255, .42);
+  color: #85364e;
   font-size: 5rem;
   transform: rotate(7deg);
 }
@@ -107,15 +111,15 @@ body {
   border: 1px solid #e8edf4;
   border-radius: 1rem;
   background: var(--app-surface);
-  box-shadow: 0 .25rem 1rem rgba(16, 43, 85, .04);
+  box-shadow: 0 .25rem 1rem rgba(92, 40, 56, .04);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 
 .dashboard-card-link:hover .dashboard-card,
 .dashboard-card-link:focus-visible .dashboard-card {
   transform: translateY(-4px);
-  border-color: #c9d8eb;
-  box-shadow: 0 .8rem 1.8rem rgba(16, 43, 85, .1);
+  border-color: #e6aabd;
+  box-shadow: 0 .8rem 1.8rem rgba(92, 40, 56, .1);
 }
 
 .dashboard-card .card-body {
@@ -125,7 +129,7 @@ body {
 .dashboard-card .card-footer {
   border-top: 1px solid #eef1f5;
   background: transparent;
-  color: var(--app-blue);
+  color: var(--app-primary-ink);
   font-size: .9rem;
   font-weight: 600;
   padding: .85rem 1.4rem;
@@ -140,7 +144,7 @@ body {
   font-size: 1.35rem;
 }
 
-.icon-blue { background: #e8f1ff; color: #1d4f91; }
+.icon-blue { background: #fce4ec; color: #85364e; }
 .icon-teal { background: #e1f7f4; color: #087f75; }
 .icon-violet { background: #f0eaff; color: #6941c6; }
 .icon-orange { background: #fff0df; color: #c05a11; }
@@ -170,8 +174,8 @@ body {
   height: 3.75rem;
   place-items: center;
   border-radius: 1.1rem;
-  background: #e8f1ff;
-  color: var(--app-blue);
+  background: #fce4ec;
+  color: var(--app-primary-ink);
   font-size: 1.7rem;
 }
 
@@ -186,7 +190,7 @@ body {
 }
 
 .auth-card .form-control:focus {
-  border-color: #7aa4d6;
+  border-color: var(--app-primary-border);
 }
 
 .auth-divider {
@@ -218,7 +222,7 @@ body {
 }
 
 .footer a {
-  color: var(--app-blue);
+  color: var(--app-primary-ink);
   text-decoration: none;
 }
 
@@ -226,11 +230,53 @@ body {
   text-decoration: underline;
 }
 
+.btn-primary {
+  --bs-btn-color: #3b2029;
+  --bs-btn-bg: var(--app-primary);
+  --bs-btn-border-color: #e6aabd;
+  --bs-btn-hover-color: #321a22;
+  --bs-btn-hover-bg: var(--app-primary-hover);
+  --bs-btn-hover-border-color: #d994a8;
+  --bs-btn-active-color: #321a22;
+  --bs-btn-active-bg: #e3a0b2;
+  --bs-btn-active-border-color: #d18ca0;
+  --bs-btn-disabled-color: #5a4650;
+  --bs-btn-disabled-bg: #f7e0e6;
+  --bs-btn-disabled-border-color: #efd0d9;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #71364b;
+  --bs-btn-border-color: #c6758d;
+  --bs-btn-hover-color: #351c26;
+  --bs-btn-hover-bg: var(--app-primary);
+  --bs-btn-hover-border-color: #c6758d;
+  --bs-btn-active-color: #351c26;
+  --bs-btn-active-bg: var(--app-primary-hover);
+  --bs-btn-active-border-color: #c6758d;
+}
+
+.text-primary {
+  color: var(--app-primary-ink) !important;
+}
+
+.bg-primary-subtle {
+  background-color: var(--app-primary-soft) !important;
+}
+
+.table-primary {
+  --bs-table-color: var(--app-ink);
+  --bs-table-bg: #fbe4ea;
+  --bs-table-border-color: #e8c1cb;
+}
+
+.auth-card .form-control:focus,
 .btn:focus-visible,
 .form-control:focus,
 .form-select:focus,
 .form-check-input:focus {
-  box-shadow: 0 0 0 .2rem rgba(35, 97, 166, .2);
+  border-color: var(--app-primary-border);
+  box-shadow: 0 0 0 .2rem rgba(165, 55, 87, .25);
 }
 
 .form-floating > .form-control-plaintext::placeholder,

@@ -1,4 +1,5 @@
 using DemoMVC.Services;
+using DemoMVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,6 +10,13 @@ public class ExcelImportController : Controller
 {
     private const string ExcelContentType =
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    private static readonly IReadOnlyDictionary<string, string> TableDisplayNames =
+        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Quanlymonhocs"] = "Quản lý Môn học",
+            ["Quanlysinhviens"] = "Quản lý Sinh viên"
+        };
+
     private readonly ExcelImportService _excelImportService;
 
     public ExcelImportController(ExcelImportService excelImportService)
@@ -19,7 +27,10 @@ public class ExcelImportController : Controller
     [HttpGet]
     public IActionResult Index()
     {
-        return View(_excelImportService.GetBusinessTableNames());
+        var viewModel = new ExcelImportViewModel(
+            _excelImportService.GetBusinessTableNames(),
+            TableDisplayNames);
+        return View(viewModel);
     }
 
     [HttpGet]
