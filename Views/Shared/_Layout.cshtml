@@ -15,8 +15,8 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-xxl navbar-light app-navbar shadow-sm mb-4">
-            <div class="container-fluid px-3 px-xl-4">
+        <nav class="navbar navbar-expand-xl navbar-light app-navbar mb-4">
+            <div class="container-fluid px-3 px-xl-4 py-1">
                 <a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index">
                     <span class="brand-mark"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
                     <span>DemoMVC</span>
@@ -26,39 +26,53 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="mainNavbar">
-                    <ul class="navbar-nav me-auto">
+                    <ul class="navbar-nav me-auto gap-1">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                               aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "page" : null)"
+                               asp-area="" asp-controller="Home" asp-action="Index">
                                 <i class="bi bi-house-door-fill me-1" aria-hidden="true"></i>Trang chủ
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "active" : "")"
+                               aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "page" : null)"
+                               asp-area="" asp-controller="Home" asp-action="Privacy">
                                 <i class="bi bi-shield-lock-fill me-1" aria-hidden="true"></i>Chính sách bảo mật
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Quanlysinhvien" asp-action="Index">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Quanlysinhvien" ? "active" : "")"
+                               aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Quanlysinhvien" ? "page" : null)"
+                               asp-area="" asp-controller="Quanlysinhvien" asp-action="Index">
                                 <i class="bi bi-people-fill me-1" aria-hidden="true"></i>Quản lý Sinh viên
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Quanlymonhoc" asp-action="Index">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Quanlymonhoc" ? "active" : "")"
+                               aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Quanlymonhoc" ? "page" : null)"
+                               asp-area="" asp-controller="Quanlymonhoc" asp-action="Index">
                                 <i class="bi bi-journal-bookmark-fill me-1" aria-hidden="true"></i>Quản lý Môn học
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Role" asp-action="Index">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Role" ? "active" : "")"
+                               aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Role" ? "page" : null)"
+                               asp-area="" asp-controller="Role" asp-action="Index">
                                 <i class="bi bi-person-badge-fill me-1" aria-hidden="true"></i>Quản lý Role
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="UserRole" asp-action="Index">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "UserRole" ? "active" : "")"
+                               aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "UserRole" ? "page" : null)"
+                               asp-area="" asp-controller="UserRole" asp-action="Index">
                                 <i class="bi bi-person-lock me-1" aria-hidden="true"></i>Phân quyền người dùng
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="ExcelImport" asp-action="Index">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "ExcelImport" ? "active" : "")"
+                               aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "ExcelImport" ? "page" : null)"
+                               asp-area="" asp-controller="ExcelImport" asp-action="Index">
                                 <i class="bi bi-file-earmark-spreadsheet-fill me-1" aria-hidden="true"></i>Nhập dữ liệu Excel
                             </a>
                         </li>

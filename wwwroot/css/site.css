@@ -1,14 +1,23 @@
 :root {
-  --app-ink-dark: #4a2632;
-  --app-primary-ink: #85364e;
-  --app-primary: #f3c5d1;
-  --app-primary-hover: #e9aabd;
-  --app-primary-border: #c75f7d;
-  --app-primary-soft: #fff0f4;
+  --app-ink-dark: #482632;
+  --app-primary-ink: #71364b;
+  --app-primary: #f4cbd5;
+  --app-primary-hover: #eab5c2;
+  --app-primary-border: #b65b76;
+  --app-primary-soft: #fff1f4;
   --app-ink: #1d2939;
   --app-muted: #667085;
   --app-surface: #ffffff;
-  --app-background: #fcf7f9;
+  --app-background: #fcf8f9;
+  --app-border: #eadfe3;
+  --app-table-stripe: #fff8fa;
+  --app-table-hover: #fff0f4;
+  --app-radius-sm: .5rem;
+  --app-radius-md: .75rem;
+  --app-radius-lg: 1rem;
+  --app-radius-xl: 1.25rem;
+  --app-shadow-sm: 0 .25rem .75rem rgba(72, 38, 50, .06);
+  --app-shadow-md: 0 .75rem 1.75rem rgba(72, 38, 50, .1);
 }
 
 html {
@@ -26,13 +35,15 @@ body {
 }
 
 .app-navbar {
-  background: linear-gradient(112deg, #fce8ed, #f5cbd6);
+  background: linear-gradient(112deg, #fcecf0, #f4d0d9);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .app-navbar .navbar-brand {
   color: var(--app-ink-dark);
   font-weight: 700;
   letter-spacing: .02em;
+  font-size: 1rem;
 }
 
 .brand-mark {
@@ -41,27 +52,52 @@ body {
   height: 2rem;
   place-items: center;
   border: 1px solid rgba(74, 38, 50, .2);
-  border-radius: .65rem;
+  border-radius: var(--app-radius-md);
   background: rgba(255, 255, 255, .55);
   font-size: 1rem;
 }
 
 .app-navbar .nav-link {
-  border-radius: .55rem;
-  color: #53313d;
-  font-size: .9rem;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--app-radius-sm);
+  color: #51323d;
+  font-size: .875rem;
   font-weight: 500;
-  transition: background-color .18s ease, color .18s ease;
+  padding: .55rem .7rem;
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
 }
 
 .app-navbar .nav-link:hover,
 .app-navbar .nav-link:focus {
-  background: rgba(133, 54, 78, .1);
-  color: #351c26;
+  background: rgba(113, 54, 75, .1);
+  color: var(--app-ink-dark);
+}
+
+.app-navbar .nav-link.active {
+  background: rgba(255, 255, 255, .72);
+  color: var(--app-ink-dark);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(113, 54, 75, .12);
 }
 
 .app-navbar .navbar-toggler {
-  border-color: rgba(74, 38, 50, .3);
+  border-color: rgba(72, 38, 50, .3);
+  border-radius: var(--app-radius-sm);
+}
+
+.app-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 .2rem rgba(113, 54, 75, .2);
+}
+
+.app-navbar .navbar-collapse {
+  padding-top: .5rem;
+}
+
+@media (min-width: 1200px) {
+  .app-navbar .navbar-collapse {
+    padding-top: 0;
+  }
 }
 
 .dashboard-hero {
@@ -159,8 +195,10 @@ body {
 
 .auth-card {
   overflow: hidden;
-  border-radius: 1.2rem;
+  border: 1px solid var(--app-border) !important;
+  border-radius: var(--app-radius-xl);
   background: var(--app-surface);
+  box-shadow: var(--app-shadow-md) !important;
 }
 
 .auth-heading h1 {
@@ -173,8 +211,9 @@ body {
   width: 3.75rem;
   height: 3.75rem;
   place-items: center;
-  border-radius: 1.1rem;
-  background: #fce4ec;
+  border: 1px solid #efd5dc;
+  border-radius: var(--app-radius-lg);
+  background: var(--app-primary-soft);
   color: var(--app-primary-ink);
   font-size: 1.7rem;
 }
@@ -185,8 +224,8 @@ body {
 }
 
 .auth-card .form-control {
-  border-color: #d7dfeb;
-  border-radius: .7rem;
+  border-color: #d8cdd1;
+  border-radius: var(--app-radius-sm);
 }
 
 .auth-card .form-control:focus {
@@ -208,6 +247,87 @@ body {
   height: 1px;
   background: #e7ebf1;
   content: "";
+}
+
+.excel-file-picker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px dashed #d4a3b0;
+  border-radius: var(--app-radius-lg);
+  background: #fff9fa;
+  transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+
+.excel-file-picker:focus-within,
+.excel-file-picker:hover {
+  border-color: var(--app-primary-border);
+  background: #fff5f7;
+  box-shadow: 0 0 0 .2rem rgba(182, 91, 118, .1);
+}
+
+.excel-file-picker-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 3rem;
+  place-items: center;
+  border-radius: var(--app-radius-md);
+  background: #f7e5ea;
+  color: var(--app-primary-ink);
+  font-size: 1.35rem;
+}
+
+.excel-selected-file {
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+
+.excel-import-modes {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.excel-import-modes legend {
+  margin-bottom: .75rem;
+  color: var(--app-ink-dark);
+}
+
+.excel-mode-option {
+  min-height: 3.5rem;
+  padding: .8rem 1rem .8rem 2.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
+  transition: border-color .16s ease, background-color .16s ease;
+}
+
+.excel-mode-option:hover,
+.excel-mode-option:focus-within {
+  border-color: #d5a5b1;
+  background: #fff9fa;
+}
+
+.excel-mode-option .form-check-input {
+  top: 1rem;
+  left: 1rem;
+  margin-left: 0;
+}
+
+.excel-mode-option .form-check-label {
+  cursor: pointer;
+  line-height: 1.55;
+}
+
+.excel-mode-danger {
+  background: #fffafa;
+}
+
+#excelImportNotification:not(.d-none) {
+  border-radius: var(--app-radius-md);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .validation-summary-valid {
@@ -233,27 +353,64 @@ body {
 .btn-primary {
   --bs-btn-color: #3b2029;
   --bs-btn-bg: var(--app-primary);
-  --bs-btn-border-color: #e6aabd;
+  --bs-btn-border-color: #dfabb9;
   --bs-btn-hover-color: #321a22;
   --bs-btn-hover-bg: var(--app-primary-hover);
-  --bs-btn-hover-border-color: #d994a8;
+  --bs-btn-hover-border-color: #cf91a2;
   --bs-btn-active-color: #321a22;
-  --bs-btn-active-bg: #e3a0b2;
-  --bs-btn-active-border-color: #d18ca0;
+  --bs-btn-active-bg: #e3a9b8;
+  --bs-btn-active-border-color: #c98295;
   --bs-btn-disabled-color: #5a4650;
   --bs-btn-disabled-bg: #f7e0e6;
   --bs-btn-disabled-border-color: #efd0d9;
 }
 
+.btn {
+  border-radius: var(--app-radius-sm);
+  font-weight: 600;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
 .btn-outline-primary {
   --bs-btn-color: #71364b;
-  --bs-btn-border-color: #c6758d;
+  --bs-btn-border-color: #bd8292;
   --bs-btn-hover-color: #351c26;
   --bs-btn-hover-bg: var(--app-primary);
-  --bs-btn-hover-border-color: #c6758d;
+  --bs-btn-hover-border-color: #ad657b;
   --bs-btn-active-color: #351c26;
   --bs-btn-active-bg: var(--app-primary-hover);
-  --bs-btn-active-border-color: #c6758d;
+  --bs-btn-active-border-color: #ad657b;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #475467;
+  --bs-btn-border-color: #c9c4c6;
+  --bs-btn-hover-color: #344054;
+  --bs-btn-hover-bg: #f4eff1;
+  --bs-btn-hover-border-color: #b6aeb1;
+  --bs-btn-active-color: #344054;
+  --bs-btn-active-bg: #ece5e8;
+  --bs-btn-active-border-color: #b6aeb1;
+}
+
+.btn-warning {
+  --bs-btn-color: #49320b;
+  --bs-btn-bg: #f6e3af;
+  --bs-btn-border-color: #e5cf93;
+  --bs-btn-hover-color: #3b2908;
+  --bs-btn-hover-bg: #efd38e;
+  --bs-btn-hover-border-color: #d8bd7d;
+  --bs-btn-active-color: #3b2908;
+  --bs-btn-active-bg: #e8cb80;
+  --bs-btn-active-border-color: #d1b573;
 }
 
 .text-primary {
@@ -266,8 +423,95 @@ body {
 
 .table-primary {
   --bs-table-color: var(--app-ink);
-  --bs-table-bg: #fbe4ea;
-  --bs-table-border-color: #e8c1cb;
+  --bs-table-bg: #f8e6eb;
+  --bs-table-border-color: #ead0d7;
+}
+
+.table-responsive {
+  overflow: auto;
+  border: 1px solid var(--app-border) !important;
+  border-radius: var(--app-radius-md) !important;
+  background: var(--app-surface);
+}
+
+.table {
+  --bs-table-color: var(--app-ink);
+  --bs-table-border-color: var(--app-border);
+  --bs-table-striped-bg: var(--app-table-stripe);
+  --bs-table-striped-color: var(--app-ink);
+  --bs-table-hover-bg: var(--app-table-hover);
+  --bs-table-hover-color: var(--app-ink);
+  margin-bottom: 0;
+}
+
+.table > :not(caption) > * > * {
+  padding: .8rem 1rem;
+}
+
+.table thead th {
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.form-label {
+  color: #344054;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 2.75rem;
+  border-color: #d8cdd1;
+  border-radius: var(--app-radius-sm);
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.form-control::placeholder {
+  color: #82808a;
+}
+
+.form-control:disabled,
+.form-control[readonly],
+.form-select:disabled {
+  background-color: #f6f2f3;
+}
+
+.invalid-feedback,
+.field-validation-error,
+.validation-summary-errors {
+  font-size: .85rem;
+}
+
+.input-validation-error {
+  border-color: #b42318;
+}
+
+.form-control.input-validation-error:focus {
+  border-color: #b42318;
+  box-shadow: 0 0 0 .2rem rgba(180, 35, 24, .16);
+}
+
+.modal-content:not(.border-danger) {
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow-md);
+}
+
+.modal-header:not(.bg-danger) {
+  background: #fff7f9;
+  border-bottom-color: var(--app-border);
+}
+
+.modal-title:not(.text-white) {
+  color: var(--app-ink-dark);
+  font-weight: 700;
+}
+
+.modal-footer {
+  border-top-color: var(--app-border);
 }
 
 .auth-card .form-control:focus,
@@ -276,7 +520,36 @@ body {
 .form-select:focus,
 .form-check-input:focus {
   border-color: var(--app-primary-border);
-  box-shadow: 0 0 0 .2rem rgba(165, 55, 87, .25);
+  box-shadow: 0 0 0 .2rem rgba(182, 91, 118, .22);
+}
+
+.btn:focus-visible {
+  outline: 0;
+}
+
+.pagination {
+  --bs-pagination-border-color: var(--app-border);
+  --bs-pagination-color: var(--app-primary-ink);
+  --bs-pagination-hover-color: var(--app-ink-dark);
+  --bs-pagination-hover-bg: var(--app-table-hover);
+  --bs-pagination-hover-border-color: #dfc5cc;
+  --bs-pagination-focus-color: var(--app-ink-dark);
+  --bs-pagination-focus-bg: var(--app-table-hover);
+  --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(182, 91, 118, .18);
+  --bs-pagination-active-color: #38202a;
+  --bs-pagination-active-bg: var(--app-primary);
+  --bs-pagination-active-border-color: #dfabb9;
+  --bs-pagination-disabled-color: #858087;
+  --bs-pagination-disabled-bg: #faf7f8;
+  --bs-pagination-disabled-border-color: var(--app-border);
+}
+
+.page-link {
+  border-radius: var(--app-radius-sm);
+}
+
+.page-item + .page-item {
+  margin-left: .25rem;
 }
 
 .form-floating > .form-control-plaintext::placeholder,

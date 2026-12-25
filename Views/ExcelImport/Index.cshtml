@@ -37,21 +37,28 @@
                     </div>
                     <div class="col-12">
                         <span class="form-label d-block">Tệp Excel</span>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <button type="button" class="btn btn-outline-secondary btn-sm" id="chooseExcelFileButton">
-                                <i class="bi bi-folder2-open me-1" aria-hidden="true"></i>Chọn tệp Excel
-                            </button>
-                            <span id="selectedFileName" class="text-muted">Chưa chọn tệp</span>
+                        <div class="excel-file-picker">
+                            <span class="excel-file-picker-icon" aria-hidden="true">
+                                <i class="bi bi-file-earmark-arrow-up"></i>
+                            </span>
+                            <div class="flex-grow-1">
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <button type="button" class="btn btn-outline-primary" id="chooseExcelFileButton">
+                                        <i class="bi bi-folder2-open me-1" aria-hidden="true"></i>Chọn tệp Excel
+                                    </button>
+                                    <span id="selectedFileName" class="excel-selected-file text-muted">Chưa chọn tệp</span>
+                                </div>
+                                <div class="form-text">Chọn tệp .xlsx trên thiết bị của bạn.</div>
+                            </div>
                         </div>
                         <input class="visually-hidden" type="file" id="file" name="file"
                                accept=".xlsx" aria-label="Chọn tệp Excel" />
-                        <div class="form-text">Chỉ chấp nhận tệp có định dạng .xlsx.</div>
                     </div>
                 </div>
 
-                <fieldset class="mt-4">
+                <fieldset class="excel-import-modes mt-4">
                     <legend class="fs-6 fw-semibold">Chế độ nhập</legend>
-                    <div class="form-check mb-2">
+                    <div class="form-check excel-mode-option mb-2">
                         <input class="form-check-input" type="radio" name="importMode"
                                id="appendMode" value="append" checked />
                         <label class="form-check-label" for="appendMode">
@@ -59,7 +66,7 @@
                             <span class="text-muted"> (Giữ dữ liệu cũ, chỉ thêm bản ghi mới)</span>
                         </label>
                     </div>
-                    <div class="form-check">
+                    <div class="form-check excel-mode-option excel-mode-danger">
                         <input class="form-check-input" type="radio" name="importMode"
                                id="overwriteMode" value="overwrite" />
                         <label class="form-check-label text-danger" for="overwriteMode">
@@ -70,7 +77,7 @@
                 </fieldset>
 
                 <div class="d-flex justify-content-end mt-4">
-                    <button type="submit" class="btn btn-primary btn-sm" id="uploadExcelButton"
+                    <button type="submit" class="btn btn-primary" id="uploadExcelButton"
                             disabled="@(Model.TableNames.Count == 0)">
                         <i class="bi bi-upload me-1" aria-hidden="true"></i>Nhập dữ liệu
                     </button>
@@ -85,7 +92,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-danger">
             <div class="modal-header bg-danger text-white">
-                <h2 class="modal-title fs-5" id="overwriteConfirmationTitle">Cảnh báo ghi đè dữ liệu</h2>
+                <h2 class="modal-title fs-5 text-white" id="overwriteConfirmationTitle">Cảnh báo ghi đè dữ liệu</h2>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                         aria-label="Đóng"></button>
             </div>
